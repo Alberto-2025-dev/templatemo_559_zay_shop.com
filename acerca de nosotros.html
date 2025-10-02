@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>San Juan Xuitetelco</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" href="assets/img/apple-icon.png">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/templatemo.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+    <style>
+        :root {
+            --color-primary: #0A192F; /* Azul Marino Oscuro */
+            --color-secondary: #FF5722; /* Naranja Vibrante */
+            --color-light: #F4F4F4; /* Gris Claro */
+            --color-text-dark: #333333;
+        }
+
+        /* 1. Barra Superior (Top Nav) */
+        #templatemo_nav_top {
+            background-color: var(--color-primary) !important;
+            border-bottom: 2px solid var(--color-secondary);
+        }
+        #templatemo_nav_top a.text-light, 
+        #templatemo_nav_top i.fa {
+            color: var(--color-light) !important;
+        }
+        #templatemo_nav_top a.text-light:hover {
+            color: var(--color-secondary) !important;
+        }
+        
+        /* 2. Barra de Navegación Principal (Header) */
+        .navbar.shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1) !important;
+        }
+        .navbar-brand.logo {
+            color: var(--color-primary) !important;
+            font-weight: 900;
+        }
+        .navbar .nav-item .nav-link {
+            color: var(--color-primary);
+            font-weight: 500;
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        .navbar .nav-item .nav-link:hover,
+        .navbar .nav-item .nav-link.active {
+            color: var(--color-secondary);
+            border-bottom: 3px solid var(--color-secondary);
+        }
+
+        /* 3. Íconos de Navegación */
+        .navbar .nav-icon {
+            color: var(--color-primary) !important;
+        }
+        .navbar .nav-icon:hover {
+            color: var(--color-secondary) !important;
+        }
+        .modal-content .input-group-text {
+            background-color: var(--color-secondary) !important;
+            border-color: var(--color-secondary) !important;
+        }
+        .badge.bg-light {
+            background-color: var(--color-secondary) !important;
+            color: var(--color-primary) !important;
+            font-weight: bold;
+        }
+
+
+        /* 4. Secciones de Contenido */
+        /* Guía de Trámites */
+        .section-tramites {
+            background: linear-gradient(135deg, var(--color-primary), #1a3a60); /* Transición de Azul Marino a un tono más claro */
+            color: var(--color-light);
+            padding: 80px 0;
+            border-bottom: 8px solid var(--color-secondary);
+        }
+        .section-tramites .fw-bold {
+            color: var(--color-secondary); /* Títulos en Naranja Vibrante */
+        }
+        .section-tramites img {
+            border: 4px solid var(--color-secondary);
+            box-shadow: 0 0 20px rgba(255, 87, 34, 0.4);
+        }
+
+        /* Misión/Visión/Valores */
+        .section-mvv {
+            background: #152238; /* Un tono más oscuro de azul para contraste */
+            color: var(--color-light);
+            padding: 80px 0;
+        }
+        .section-mvv h2, .section-mvv h4 {
+            color: var(--color-secondary);
+        }
+        .section-mvv .bg-white {
+            border-top: 5px solid var(--color-secondary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .section-mvv .bg-white:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 87, 34, 0.3) !important;
+        }
+        .section-mvv .fa-2x {
+            color: var(--color-primary) !important; /* Íconos en color Primario */
+            background-color: var(--color-secondary);
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+
+        /* ¿Qué puedes encontrar? */
+        .section-plataforma {
+            background: #FF5722; /* Fondo Naranja Vibrante */
+            color: var(--color-primary); /* Texto en Azul Marino Oscuro */
+            padding: 80px 0;
+        }
+        .section-plataforma h2 {
+            color: var(--color-primary);
+        }
+        .section-plataforma .bg-white {
+            border: 1px solid var(--color-primary);
+            border-bottom: 5px solid var(--color-primary);
+            transition: background-color 0.3s ease;
+        }
+        .section-plataforma .bg-white:hover {
+            background-color: var(--color-light) !important;
+        }
+        .section-plataforma .fa-2x {
+            color: var(--color-secondary) !important; /* Íconos Naranja */
+        }
+
+
+        /* Galería */
+        .section-galeria {
+            background-color: #333333; /* Un gris oscuro para contraste */
+            color: var(--color-light);
+            padding: 80px 0;
+        }
+        .section-galeria h2 {
+             color: var(--color-secondary);
+        }
+        .gallery-item .overlay {
+            background: rgba(10, 25, 47, 0.8); /* Overlay de Azul Marino con transparencia */
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            border: 4px solid var(--color-secondary);
+        }
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        /* 5. Footer */
+        #tempaltemo_footer {
+            background-color: var(--color-primary) !important;
+            color: var(--color-light);
+        }
+        #tempaltemo_footer .h2.logo {
+            color: var(--color-secondary) !important;
+            border-bottom: 2px solid var(--color-secondary) !important;
+        }
+        #tempaltemo_footer .h2 {
+            color: var(--color-secondary) !important;
+        }
+        #tempaltemo_footer .footer-link-list a {
+            color: var(--color-light);
+            transition: color 0.3s ease;
+        }
+        #tempaltemo_footer .footer-link-list a:hover {
+            color: var(--color-secondary);
+        }
+        #tempaltemo_footer .input-group-text.btn-success {
+            background-color: var(--color-secondary) !important;
+            color: var(--color-primary) !important;
+            font-weight: bold;
+        }
+        #tempaltemo_footer .footer-icons .list-inline-item .text-light {
+            color: var(--color-secondary) !important;
+        }
+        #tempaltemo_footer .footer-icons .border-light {
+            border-color: var(--color-secondary) !important;
+        }
+        #tempaltemo_footer .bg-black {
+            background-color: #05101F !important; /* Un tono más oscuro para el copyright */
+        }
+
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-dark navbar-light d-none d-lg-block" id="templatemo_nav_top">
+        <div class="container text-light">
+            <div class="w-100 d-flex justify-content-between">
+                <div>
+                    <i class="fa fa-envelope mx-2"></i>
+                    <a class="navbar-sm-brand text-light text-decoration-none" href="presidencia@xiutetelco.gob.mx">presidencia@xiutetelco.gob.mx</a>
+                    <i class="fa fa-phone mx-2"></i>
+                    <a class="navbar-sm-brand text-light text-decoration-none" href="tel:226-318-20-30">226-318-20-30</a>
+                </div>
+                <div>
+                    <a class="text-light" href="https://fb.com/templatemo" target="_blank" rel="sponsored"><i class="fab fa-facebook-f fa-sm fa-fw me-2"></i></a>
+                    <a class="text-light" href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram fa-sm fa-fw me-2"></i></a>
+                    <a class="text-light" href="https://twitter.com/" target="_blank"><i class="fab fa-twitter fa-sm fa-fw me-2"></i></a>
+                    <a class="text-light" href="https://www.linkedin.com/" target="_blank"><i class="fab fa-linkedin fa-sm fa-fw"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <nav class="navbar navbar-expand-lg navbar-light shadow">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <a class="navbar-brand text-success logo h1 align-self-center" href="index.html">
+                San Juan Xuitetelco
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#templatemo_main_nav" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="align-self-center collapse navbar-collapse flex-fill  d-lg-flex justify-content-lg-between" id="templatemo_main_nav">
+                <div class="flex-fill">
+                    <ul class="nav navbar-nav d-flex justify-content-between mx-lg-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Principal</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="acerca de nosotros.html">Acerca de nosotros</a>
+                        </li>
+                        <li class="nav-item">
+                            <li class="nav-item"><a class="nav-link" href="tramites.php">Trámites</a></li>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contactos.html">Contactos</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="navbar align-self-center d-flex">
+                    <div class="d-lg-none flex-sm-fill mt-3 mb-4 col-7 col-sm-auto pr-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="inputMobileSearch" placeholder="Search ...">
+                            <div class="input-group-text">
+                                <i class="fa fa-fw fa-search"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="nav-icon d-none d-lg-inline" href="#" data-bs-toggle="modal" data-bs-target="#templatemo_search">
+                        <i class="fa fa-fw fa-search text-dark mr-2"></i>
+                    </a>
+                    <a class="nav-icon position-relative text-decoration-none" href="#">
+                        <i class="fa fa-fw fa-cart-arrow-down text-dark mr-1"></i>
+                        <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill bg-light text-dark">7</span>
+                    </a>
+                    <a class="nav-icon position-relative text-decoration-none" href="#">
+                        <i class="fa fa-fw fa-user text-dark mr-3"></i>
+                        <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill bg-light text-dark">+99</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+    <div class="modal fade bg-white" id="templatemo_search" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="w-100 pt-1 mb-5 text-right">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="" method="get" class="modal-content modal-body border-0 p-0">
+                <div class="input-group mb-2">
+                    <input type="text" class="form-control" id="inputModalSearch" name="q" placeholder="Search ...">
+                    <button type="submit" class="input-group-text bg-success text-light">
+                        <i class="fa fa-fw fa-search text-white"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <section class="section-tramites">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0" data-aos="fade-right">
+                    <img src="assets/img/PlataformaNacionalTransp.png" alt="Orientación Ciudadana" class="img-fluid rounded shadow">
+                </div>
+
+                <div class="col-md-6" data-aos="fade-left">
+                    <h2 class="fw-bold mb-4">Bienvenido a Tu Guía de Trámites Municipales</h2>
+                    <p class="fs-5">
+                        Este sitio fue diseñado como una **brújula ciudadana**, para ayudarte a entender de forma simple
+                        qué trámites puedes realizar, qué necesitas llevar y a qué oficina debes acudir.
+                    </p>
+                    <p class="fs-5">
+                        No hacemos trámites aquí, pero sí te ofrecemos la información clave para que llegues bien preparado.
+                        Queremos que tu experiencia en el Ayuntamiento de San Juan Xiutetelco sea **más clara, rápida y sin contratiempos**.
+                    </p>
+                    <p class="fs-6 mt-4"><em>Una comunidad bien informada, avanza mejor.</em></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-mvv">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-down">
+                <h2 class="fw-bold">Acerca del Municipio de Xiutetelco</h2>
+                <p class="fs-5">Conoce los principios que guían nuestro gobierno local y nuestra visión de futuro.</p>
+            </div>
+
+            <div class="row mb-5">
+                <div class="col-md-6" data-aos="fade-right">
+                    <h4 class="fw-bold">Misión</h4>
+                    <p>
+                        Recuperar la credibilidad de la ciudadanía respecto a la seguridad pública, la infraestructura y el manejo eficiente, responsable y transparente de los recursos públicos, generando tranquilidad colectiva y paz social, para permitir un desarrollo armónico y convertir a Xiutetelco en un lugar seguro, incluyente, sustentable, competitivo, eficiente y democrático.
+                    </p>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <h4 class="fw-bold">Visión</h4>
+                    <p>
+                        Consolidar un municipio seguro, ordenado y competitivo a través de una gobernabilidad honesta y responsable, que procure la satisfacción social mediante proyectos estratégicos innovadores, forjando a Xiutetelco hacia la modernidad sin perder sus costumbres, valores históricos y culturales.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4 text-dark">
+                <h4 class="fw-bold text-center mb-4" data-aos="fade-up">Nuestros Valores</h4>
+
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in">
+                    <div class="bg-white p-4 rounded shadow h-100">
+                        <i class="fas fa-check-circle fa-2x mb-3"></i>
+                        <h5 class="fw-semibold">Eficiencia y Eficacia</h5>
+                        <p class="small">Elaboramos un programa realista y responsable para Xiutetelco, utilizando los recursos con profesionalismo y compromiso.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="bg-white p-4 rounded shadow h-100">
+                        <i class="fas fa-users fa-2x mb-3"></i>
+                        <h5 class="fw-semibold">Cercanía</h5>
+                        <p class="small">Trabajamos junto a los ciudadanos, escuchando y atendiendo sus necesidades para cumplir nuestros compromisos.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="bg-white p-4 rounded shadow h-100">
+                        <i class="fas fa-handshake fa-2x mb-3"></i>
+                        <h5 class="fw-semibold">Participación Ciudadana</h5>
+                        <p class="small">Colaboramos con todos los niveles de gobierno y el sector privado, haciendo historia con los municipios vecinos.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="bg-white p-4 rounded shadow h-100">
+                        <i class="fas fa-network-wired fa-2x mb-3"></i>
+                        <h5 class="fw-semibold">Coordinación Gubernamental</h5>
+                        <p class="small">Escuchamos a la ciudadanía para ajustar nuestras políticas, haciendo el gobierno más sensible y efectivo.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="bg-white p-4 rounded shadow h-100">
+                        <i class="fas fa-eye fa-2x mb-3"></i>
+                        <h5 class="fw-semibold">Transparencia</h5>
+                        <p class="small">Rendimos cuentas de manera constante ante las instituciones y, sobre todo, ante la ciudadanía.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-plataforma">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-down">
+                <div class="col-lg-10 col-md-12">
+                    <h2 class="fw-bold mb-3">¿Qué puedes encontrar en esta plataforma?</h2>
+                    <p class="fs-5 text-dark">
+                        Esta plataforma te orienta sobre los trámites municipales: qué son, qué necesitas y a dónde debes acudir.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+
+                <div class="col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-white text-dark text-center rounded shadow-sm p-4 h-100">
+                        <i class="fas fa-file-alt fa-2x mb-3"></i>
+                        <h5 class="fw-semibold">Guía de Trámites</h5>
+                        <p class="small">Revisa los requisitos y pasos necesarios para realizar tus trámites sin contratiempos.</p>
+                    </div>
+                </div>
+
+                <div class="col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-white text-dark text-center rounded shadow-sm p-4 h-100">
+                        <i class="fas fa-building fa-2x mb-3"></i>
+                        <h5 class="fw-semibold">Dependencias Municipales</h5>
+                        <p class="small">Conoce qué oficinas están encargadas de cada trámite y cómo contactar con ellas.</p>
+                    </div>
+                </div>
+
+                <div class="col" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-white text-dark text-center rounded shadow-sm p-4 h-100">
+                        <i class="fas fa-calendar-check fa-2x mb-3"></i>
+                        <h5 class="fw-semibold">Horarios y Ubicación</h5>
+                        <p class="small">Consulta horarios actualizados y cómo llegar al Ayuntamiento de Xiutetelco.</p>
+                    </div>
+                </div>
+
+                <div class="col" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-white text-dark text-center rounded shadow-sm p-4 h-100">
+                        <i class="fas fa-question-circle fa-2x mb-3"></i>
+                        <h5 class="fw-semibold">Dudas Frecuentes</h5>
+                        <p class="small">Resuelve tus preguntas antes de acudir a la oficina. Te ayudamos a ahorrar tiempo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 section-galeria">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Galería de Xiutetelco</h2>
+                <p class="text-light">Mira algunas imágenes que reflejan el trabajo, la cultura y la vida en nuestro municipio.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-sm-6 col-md-4" data-aos="zoom-in">
+                    <div class="gallery-item position-relative overflow-hidden rounded shadow">
+                        <img src="assets/img/feria.jpg" class="img-fluid w-100" alt="Evento 1">
+                        <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                            <h5 class="text-white fw-bold">Feria Patronal</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="gallery-item position-relative overflow-hidden rounded shadow">
+                        <img src="assets/img/obras publicas.jpeg" class="img-fluid w-100" alt="Evento 2">
+                        <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                            <h5 class="text-white fw-bold">Obras Públicas</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="gallery-item position-relative overflow-hidden rounded shadow">
+                        <img src="assets/img/Actividades Culturales.webp" class="img-fluid w-100" alt="Evento 3">
+                        <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                            <h5 class="text-white fw-bold">Actividades Culturales</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="gallery-item position-relative overflow-hidden rounded shadow">
+                        <img src="assets/img/eventos deportivos.jpg" class="img-fluid w-100" alt="Evento 4">
+                        <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                            <h5 class="text-white fw-bold">Eventos Deportivos</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="gallery-item position-relative overflow-hidden rounded shadow">
+                        <img src="assets/img/Tradiciones Locales.jpeg" class="img-fluid w-100" alt="Evento 5">
+                        <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                            <h5 class="text-white fw-bold">Tradiciones Locales</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="gallery-item position-relative overflow-hidden rounded shadow">
+                        <img src="assets/img/Mejoras Urbanas.webp" class="img-fluid w-100" alt="Evento 6">
+                        <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                            <h5 class="text-white fw-bold">Mejoras Urbanas</h5>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <section class="bg-light py-5">
+        <div class="container my-4">
+            <div class="row text-center py-3">
+                <div class="col-lg-6 m-auto">
+                    <h1 class="h1">Nuestros Socios</h1>
+                    <p>
+                        Colaboramos con diversas instituciones para el desarrollo de Xiutetelco.
+                    </p>
+                </div>
+                <div class="col-lg-9 m-auto">
+                    <div class="row row-cols-2 row-cols-md-4 g-4">
+                        <div class="col p-md-5">
+                            <a href="#"><img class="img-fluid brand-img" src="assets/img/brand_01.png" alt="Brand Logo 1"></a>
+                        </div>
+                        <div class="col p-md-5">
+                            <a href="#"><img class="img-fluid brand-img" src="assets/img/brand_02.png" alt="Brand Logo 2"></a>
+                        </div>
+                        <div class="col p-md-5">
+                            <a href="#"><img class="img-fluid brand-img" src="assets/img/brand_03.png" alt="Brand Logo 3"></a>
+                        </div>
+                        <div class="col p-md-5">
+                            <a href="#"><img class="img-fluid brand-img" src="assets/img/brand_04.png" alt="Brand Logo 4"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer id="tempaltemo_footer">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-success border-bottom pb-3 border-light logo">San Juan Xuitetelco</h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt fa-fw"></i>
+                            Palacio Municipal S/N, (Carr. Fed. A Perote), 
+                            Col. Centro, Xiutetelco, Pue. C.P.73970.
+                        </li>
+                        <li>
+                            <i class="fa fa-phone fa-fw"></i>
+                            <a class="text-decoration-none" href="tel:(226) 3 18 20 30">(226) 3 18 20 30</a>
+                        </li>
+                        <li>
+                            <i class="fa fa-envelope fa-fw"></i>
+                            <a class="text-decoration-none" href="mailto:presidencia@xiutetelco.gob.mx">presidencia@xiutetelco.gob.mx</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-light border-bottom pb-3 border-light">Trámites</h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li><a class="text-decoration-none" href="#">Área coordinadora de archivo</a></li>
+                        <li><a class="text-decoration-none" href="#">Contabilidad</a></li>
+                        <li><a class="text-decoration-none" href="#">Obras públicas</a></li>
+                        <li><a class="text-decoration-none" href="#">Instituto municipal de la mujer</a></li>
+                        <li><a class="text-decoration-none" href="#">Protección civil</a></li>
+                        <li><a class="text-decoration-none" href="#">Registro Civil</a></li>
+                        <li><a class="text-decoration-none" href="#"></a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-light border-bottom pb-3 border-light">Servicios</h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li><a class="text-decoration-none" href="#">Comunicación Social</a></li>
+                        <li><a class="text-decoration-none" href="#">Dirección de deportes</a></li>
+                        <li><a class="text-decoration-none" href="#">Dirección de egresos</a></li>
+                        <li><a class="text-decoration-none" href="#">Dirección de salud</a></li>
+                        <li><a class="text-decoration-none" href="#">Transparencia</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="row text-light mb-4">
+                <div class="col-12 mb-3">
+                    <div class="w-100 my-3 border-top border-light"></div>
+                </div>
+                <div class="col-auto me-auto">
+                    <ul class="list-inline text-left footer-icons">
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a rel="nofollow" class="text-light text-decoration-none" target="_blank" href="http://fb.com/templatemo"><i class="fab fa-facebook-f fa-lg fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="https://www.instagram.com/"><i class="fab fa-instagram fa-lg fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="https://twitter.com/"><i class="fab fa-twitter fa-lg fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="https://www.linkedin.com/"><i class="fab fa-linkedin fa-lg fa-fw"></i></a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-auto">
+                    <label class="sr-only" for="subscribeEmail">Email address</label>
+                    <div class="input-group mb-2">
+                        <input type="text" class="form-control bg-dark border-light" id="subscribeEmail" placeholder="Email address">
+                        <div class="input-group-text btn-success text-light">Suscribirse</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-100 bg-black py-3">
+            <div class="container">
+                <div class="row pt-2">
+                    <div class="col-12">
+                        <p class="text-left text-light">
+                            Copyright &copy; 2025 Hecho por Luis Alberto Quiñones
+                             <a rel="sponsored" href="https://templatemo.com/page/1" target="_blank"></a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+    <script src="assets/js/jquery-1.11.0.min.js"></script>
+    <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/templatemo.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true // Solo anima una vez al hacer scroll
+        });
+    </script>
+    </body>
+
+</html>
